@@ -7,8 +7,9 @@
 class ComplexNumber
 {
 public:
-    /// Число re + im·i. Без аргументов — 0, с одним — re + 0·i
+    /// Число re + im·i. Без аргументов - 0, с одним - re + 0·i
     /// (неявное преобразование double в ComplexNumber: поэтому без explicit).
+    // NOLINTNEXTLINE(google-explicit-constructor): неявное преобразование задумано
     ComplexNumber(double re = 0.0, double im = 0.0);
 
     [[nodiscard]] double getRe() const;
@@ -27,7 +28,7 @@ public:
     ComplexNumber& operator+=(const ComplexNumber& other);
     ComplexNumber& operator-=(const ComplexNumber& other);
     ComplexNumber& operator*=(const ComplexNumber& other);
-    /// Деление на 0 — исключение std::invalid_argument.
+    /// Деление на 0 - исключение std::invalid_argument.
     ComplexNumber& operator/=(const ComplexNumber& other);
 
     /// Равенство по полям (C++20): из него компилятор получает !=,
@@ -39,8 +40,8 @@ private:
     double im_;
 };
 
-/// Бинарные операции — обычные функции, выраженные через составные: z + 1.0 и 1.0 + z работают оба.
-/// Деление на 0 — исключение std::invalid_argument.
+/// Бинарные операции - обычные функции, выраженные через составные: z + 1.0 и 1.0 + z работают оба.
+/// Деление на 0 - исключение std::invalid_argument.
 ComplexNumber operator+(ComplexNumber lhs, const ComplexNumber& rhs);
 ComplexNumber operator-(ComplexNumber lhs, const ComplexNumber& rhs);
 ComplexNumber operator*(ComplexNumber lhs, const ComplexNumber& rhs);
