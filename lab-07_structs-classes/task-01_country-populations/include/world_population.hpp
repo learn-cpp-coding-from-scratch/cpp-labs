@@ -17,16 +17,16 @@ struct WorldPopulation {
     /// прежние страны заменяются.
     void readCountryPopulationFromFile(const std::filesystem::path& file);
 
-    /// Население мира по годам: для каждого года — сумма по странам, у которых есть данные за этот год.
+    /// Население мира по годам: для каждого года - сумма по странам, у которых есть данные за этот год.
     /// Прежнее значение yearPopulation заменяется.
     void calcWorldPopulation();
 
-    /// Записывает yearPopulation двумя строками с разделителем ';' — годы и население:
+    /// Записывает yearPopulation двумя строками с разделителем ';' - годы и население:
     /// {{1960, 3014710265}, {1961, 3055350225}} → "1960;1961\n3014710265;3055350225\n";
     /// пустой yearPopulation → "\n\n".
     void writeWorldPopulation(std::ostream& out) const;
 
-    /// То же, что writeWorldPopulation, в файл. Если файл не создаётся — исключение std::runtime_error.
+    /// То же, что writeWorldPopulation, в файл. Если файл не создаётся - исключение std::runtime_error.
     void writeWorldPopulationToFile(const std::filesystem::path& file) const;
 };
 

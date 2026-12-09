@@ -7,7 +7,7 @@
 
 namespace {
 
-// Сортировка для обоих типов элементов; name — имя функции: по нему тесты запускаются отдельно
+// Сортировка для обоих типов элементов; name - имя функции: по нему тесты запускаются отдельно
 struct SortCase {
     std::string name;
     SortStatistics (*sortInts)(std::vector<int>&);
@@ -65,6 +65,6 @@ TEST_P(SortingAlgorithmsTest, CountsOperations)
     EXPECT_GT(statistics.swaps, 0);
 }
 
-// Имена тестов: Sorts/SortingAlgorithmsTest.Example/bubbleSort — запуск одной сортировки: ctest -R bubbleSort
+// Имена тестов: Sorts/SortingAlgorithmsTest.Example/bubbleSort - запуск одной сортировки: ctest -R bubbleSort
 INSTANTIATE_TEST_SUITE_P(Sorts, SortingAlgorithmsTest, testing::ValuesIn(SORT_CASES),
                          [](const testing::TestParamInfo<SortCase>& info) { return info.param.name; });

@@ -5,7 +5,7 @@
 TEST(ComplexEqualityCpp17Test, LanguageStandardIsCpp17)
 {
     // Задача собирается с -std=c++17: в C++20 операнды == переставлялись бы автоматически.
-    // MSVC без /Zc:__cplusplus сообщает в __cplusplus 199711L, настоящий стандарт — в _MSVC_LANG
+    // MSVC без /Zc:__cplusplus сообщает в __cplusplus 199711L, настоящий стандарт - в _MSVC_LANG
 #ifdef _MSVC_LANG
     EXPECT_EQ(_MSVC_LANG, 201703L);
 #else

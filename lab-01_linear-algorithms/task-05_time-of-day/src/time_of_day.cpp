@@ -11,19 +11,19 @@ int secondsOfMinute(int secondsSinceNewYear); // секунды от начал�
 void testHoursOfDay()
 {
     assert(hoursOfDay(3661) == 1); // 1 ч 1 мин 1 с
-    // TODO: добавьте проверки — полночь, конец суток, вторые сутки, конец года
+    // TODO: добавьте проверки - полночь, конец суток, вторые сутки, конец года
 }
 
 void testMinutesOfHour()
 {
     assert(minutesOfHour(3661) == 1);
-    // TODO: добавьте проверки — границы минуты и часа, вторые сутки
+    // TODO: добавьте проверки - границы минуты и часа, вторые сутки
 }
 
 void testSecondsOfMinute()
 {
     assert(secondsOfMinute(3661) == 1);
-    // TODO: добавьте проверки — границы минуты, вторые сутки
+    // TODO: добавьте проверки - границы минуты, вторые сутки
 }
 // NOLINTEND(readability-magic-numbers)
 

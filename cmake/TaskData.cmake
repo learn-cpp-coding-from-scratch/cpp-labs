@@ -9,7 +9,7 @@ include_guard()
 function(add_task_data TARGET)
     set_target_properties(${TARGET} PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin/${TASK})
     # Копирование при каждой сборке: правки файлов в data/ задачи сразу попадают к программе.
-    # Файлы, которые программа создала рядом с собой, остаются — копия только дополняет папку
+    # Файлы, которые программа создала рядом с собой, остаются - копия только дополняет папку
     add_custom_target(${TASK}-data
         COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_CURRENT_SOURCE_DIR}/data $<TARGET_FILE_DIR:${TARGET}>/data
         COMMENT "${TASK}: копирование data/ к программе"

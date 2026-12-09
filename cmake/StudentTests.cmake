@@ -10,7 +10,7 @@ function(add_student_tests TASK TASK_DIR)
     if(NOT STUDENT_TESTS OR NOT TARGET ${TASK}-lib)
         return()
     endif()
-    # Фреймворк выбирается по каждому файлу: #include <catch2/…> — Catch2, иначе Google Test.
+    # Фреймворк выбирается по каждому файлу: #include <catch2/…> - Catch2, иначе Google Test.
     # Файлы на разных фреймворках собираются в разные программы: у каждого свой main
     set(GTEST_FILES)
     set(CATCH2_FILES)
@@ -42,6 +42,6 @@ function(_add_student_test_program TASK TARGET FRAMEWORK FILES)
         set_target_properties(${TARGET} PROPERTIES CXX_SCAN_FOR_MODULES ON)
     endif()
     target_link_libraries(${TARGET} PRIVATE ${TASK}-lib ${FRAMEWORK})
-    # В тестах числа-ожидания — не «магические»: clang-tidy для тестов отключён
+    # В тестах числа-ожидания - не «магические»: clang-tidy для тестов отключён
     set_target_properties(${TARGET} PROPERTIES CXX_CLANG_TIDY "")
 endfunction()

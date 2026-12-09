@@ -25,7 +25,7 @@ private:
 };
 
 /// Объединяет страны с их характеристиками по коду страны (Country::code = CountryFeature::getCode()).
-/// Порядок — как в countries; страна, для которой нет характеристик, пропускается.
+/// Порядок - как в countries; страна, для которой нет характеристик, пропускается.
 std::vector<WorldCountry> makeWorldCountries(const std::vector<Country>& countries,
                                              const std::vector<CountryFeature>& features);
 

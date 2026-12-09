@@ -10,7 +10,7 @@
 class FileReader {
 public:
     /// Читает все строки файла по порядку. Символ '\r' в конце строки (концы строк Windows "\r\n")
-    /// отбрасывается. Если файл не открывается — исключение std::runtime_error с именем файла.
+    /// отбрасывается. Если файл не открывается - исключение std::runtime_error с именем файла.
     static std::vector<std::string> read(const std::filesystem::path& file);
 };
 

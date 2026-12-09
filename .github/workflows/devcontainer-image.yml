@@ -1,10 +1,10 @@
 # Сборка образа контейнера разработки (.devcontainer/Dockerfile) и публикация в GitHub
 # Container Registry: ghcr.io/learn-cpp-coding-from-scratch/cpp-labs-dev:<версия>.
-# Версия — тег образа в .devcontainer/devcontainer.json (поле "image"); другого места для неё нет.
+# Версия - тег образа в .devcontainer/devcontainer.json (поле "image"); другого места для неё нет.
 #
 # Новая версия образа: измените Dockerfile и увеличьте тег в devcontainer.json (в cpp-labs-solution,
 # затем make_student.py), сделайте коммит и push. Образ с уже опубликованным тегом не пересобирается:
-# если Dockerfile изменён, а тег прежний, сборка останавливается с ошибкой — иначе у студентов,
+# если Dockerfile изменён, а тег прежний, сборка останавливается с ошибкой - иначе у студентов,
 # скачавших образ раньше, остался бы старый образ под тем же тегом.
 #
 # Запуск: push в main с изменениями в .devcontainer/ или вручную (Actions → «Образ контейнера» → Run workflow).
@@ -66,10 +66,10 @@ jobs:
           if [ "${{ github.event_name }}" = "push" ] && [ -n "$BEFORE" ] \
              && git cat-file -e "$BEFORE" 2>/dev/null \
              && ! git diff --quiet "$BEFORE" HEAD -- .devcontainer/Dockerfile; then
-            echo "::error file=.devcontainer/devcontainer.json::Dockerfile изменён, а образ $IMAGE:$TAG уже опубликован — увеличьте версию в devcontainer.json"
+            echo "::error file=.devcontainer/devcontainer.json::Dockerfile изменён, а образ $IMAGE:$TAG уже опубликован - увеличьте версию в devcontainer.json"
             exit 1
           fi
-          echo "::notice::Образ $IMAGE:$TAG уже опубликован, Dockerfile не менялся — сборка не нужна"
+          echo "::notice::Образ $IMAGE:$TAG уже опубликован, Dockerfile не менялся - сборка не нужна"
           echo "build=false" >> "$GITHUB_OUTPUT"
 
       # Образ для двух архитектур: amd64 (Windows, Linux, Mac с Intel) и arm64 (Mac с Apple M);

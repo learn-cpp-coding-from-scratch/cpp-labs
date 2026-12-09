@@ -42,11 +42,11 @@ TEST(MandelbrotTest, RenderSize)
 
 TEST(MandelbrotTest, RealAxisInsideTheSet)
 {
-    // Строка 12 — im = 0; столбцы 5…57 — re от −1.99 до 0.24, отрезок [−2; 0.25] целиком в множестве
+    // Строка 12 - im = 0; столбцы 5…57 - re от −1.99 до 0.24, отрезок [−2; 0.25] целиком в множестве
     const std::vector<std::string> lines = renderMandelbrot(DEFAULT_AREA, 70, 24, 50);
     ASSERT_EQ(lines.size(), std::size_t{24});
     EXPECT_EQ(lines[12].substr(5, 53), std::string(53, '@'));
-    EXPECT_EQ(lines[12][0], ' '); // re = −2.2 — вне множества, сразу
+    EXPECT_EQ(lines[12][0], ' '); // re = −2.2 - вне множества, сразу
 }
 
 TEST(MandelbrotTest, InvalidArguments)

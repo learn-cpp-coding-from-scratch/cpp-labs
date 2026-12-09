@@ -1,7 +1,7 @@
 #include <cassert>
 #include <iostream>
 
-// объявление функций; предусловие: day.month — правильная дата невисокосного года
+// объявление функций; предусловие: day.month - правильная дата невисокосного года
 int daysInMonth(int month);                // число дней в месяце невисокосного года
 int previousDateDay(int day, int month);   // день предыдущей даты
 int previousDateMonth(int day, int month); // месяц предыдущей даты
@@ -11,19 +11,19 @@ int previousDateMonth(int day, int month); // месяц предыдущей д
 void testDaysInMonth()
 {
     assert(daysInMonth(1) == 31);
-    // TODO: добавьте проверки — февраль, 30-дневный месяц, декабрь
+    // TODO: добавьте проверки - февраль, 30-дневный месяц, декабрь
 }
 
 void testPreviousDateDay()
 {
     assert(previousDateDay(5, 3) == 4);
-    // TODO: добавьте проверки — первое число месяца, 1 января
+    // TODO: добавьте проверки - первое число месяца, 1 января
 }
 
 void testPreviousDateMonth()
 {
     assert(previousDateMonth(5, 3) == 3);
-    // TODO: добавьте проверки — первое число месяца, 1 января
+    // TODO: добавьте проверки - первое число месяца, 1 января
 }
 // NOLINTEND(readability-magic-numbers)
 

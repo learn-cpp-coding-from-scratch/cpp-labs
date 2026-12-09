@@ -1,9 +1,9 @@
-# Библиотека с кодом задачи: add_task_library(<имя>) создаёт цель ${TASK}-lib — код задачи без main
+# Библиотека с кодом задачи: add_task_library(<имя>) создаёт цель ${TASK}-lib - код задачи без main
 # для программы и тестов. Вызывается в CMakeLists.txt задачи; TASK задаёт CMakeLists.txt лабораторной.
 #
 # Решение можно оформить двумя способами (по выбору студента):
-#   - заголовочный файл include/<имя>.hpp и файл реализации src/<имя>.cpp — по умолчанию;
-#   - модуль C++20 src/<имя>.cppm — заготовка src/<имя>.cppm.example: переименуйте её в <имя>.cppm,
+#   - заголовочный файл include/<имя>.hpp и файл реализации src/<имя>.cpp - по умолчанию;
+#   - модуль C++20 src/<имя>.cppm - заготовка src/<имя>.cppm.example: переименуйте её в <имя>.cppm,
 #     а include/<имя>.hpp и src/<имя>.cpp удалите.
 # Вариант выбирается по наличию файла src/<имя>.cppm. Для модуля задаётся макрос CPPLABS_USE_MODULES:
 # по нему программа и тесты выбирают import <имя>; или #include "<имя>.hpp".
@@ -24,7 +24,7 @@ function(add_task_library NAME)
     endif()
     if(CMAKE_CXX_COMPILER_ID STREQUAL "AppleClang")
         message(FATAL_ERROR "${TASK}: Apple Clang не собирает модули C++20 через CMake (нет clang-scan-deps). "
-            "Используйте LLVM Clang из Homebrew — пресет llvm-debug — "
+            "Используйте LLVM Clang из Homebrew - пресет llvm-debug - "
             "или верните решение в include/${NAME}.hpp и src/${NAME}.cpp.")
     endif()
 
@@ -38,7 +38,7 @@ function(add_task_library NAME)
     # clang-tidy разбирает import, только если программа собирается Clang той же версии:
     # интерфейс модуля, скомпилированный g++ или MSVC, он прочитать не может
     if(NOT CMAKE_CXX_COMPILER_ID STREQUAL "Clang" AND CMAKE_CXX_CLANG_TIDY)
-        message(WARNING "${TASK}: решение-модуль собирается ${CMAKE_CXX_COMPILER_ID} — clang-tidy для задачи "
+        message(WARNING "${TASK}: решение-модуль собирается ${CMAKE_CXX_COMPILER_ID} - clang-tidy для задачи "
             "отключён. Чтобы проверить стиль, соберите задачу Clang: пресет clang-debug или контейнер.")
         set_target_properties(${TASK}-lib PROPERTIES CXX_CLANG_TIDY "")
         set(CMAKE_CXX_CLANG_TIDY "" PARENT_SCOPE)

@@ -29,7 +29,7 @@ std::filesystem::path executablePath()
             buffer.resize(length);
             return buffer;
         }
-        buffer.resize(buffer.size() * 2); // путь не поместился — буфер побольше
+        buffer.resize(buffer.size() * 2); // путь не поместился - буфер побольше
     }
 #elif defined(__APPLE__)
     std::uint32_t size = 0;

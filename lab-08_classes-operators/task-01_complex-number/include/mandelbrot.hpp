@@ -29,7 +29,7 @@ constexpr std::array<char, 10> SHADES{' ', '.', ':', '-', '=', '+', '*', '#', '%
 /// впервые стал больше 2, или maxIterations, если этого не произошло за maxIterations шагов:
 /// escapeIterations(1, 50) == 3 (z = 0, 1, 2, 5),
 /// escapeIterations(-2, 50) == 50 (z = 0, −2, 2, 2, …).
-/// maxIterations ≤ 0 — исключение std::invalid_argument.
+/// maxIterations ≤ 0 - исключение std::invalid_argument.
 int escapeIterations(const ComplexNumber& c, int maxIterations);
 
 /// Символ для результата escapeIterations: '@', если iterations == maxIterations,
@@ -40,7 +40,7 @@ char shadeFor(int iterations, int maxIterations);
 /// Символу в столбце col и строке row соответствует c = re + im·i, где
 /// re = area.reMin + (area.reMax − area.reMin) * col / width,
 /// im = area.imMin + (area.imMax − area.imMin) * row / height.
-/// width, height или maxIterations ≤ 0, reMin ≥ reMax или imMin ≥ imMax — исключение
+/// width, height или maxIterations ≤ 0, reMin ≥ reMax или imMin ≥ imMax - исключение
 /// std::invalid_argument.
 std::vector<std::string> renderMandelbrot(const MandelbrotArea& area, int width, int height,
                                           int maxIterations);

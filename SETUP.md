@@ -71,15 +71,15 @@ echo 'setopt interactivecomments' >> ~/.zshrc
 xcode-select --install          # компилятор clang++, отладчик lldb, git
 
 # менеджер пакетов Homebrew (команда со страницы https://brew.sh); в конце установщик
-# выведет в разделе Next steps команды для добавления Homebrew в PATH — выполните их
+# выведет в разделе Next steps команды для добавления Homebrew в PATH - выполните их
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
 brew install cmake ninja clang-format llvm gh
 brew install --cask visual-studio-code
 
-# clang-tidy входит в пакет llvm, но Homebrew не делает его доступной командой — создаём ссылку
+# clang-tidy входит в пакет llvm, но Homebrew не делает его доступной командой - создаём ссылку
 ln -s "$(brew --prefix llvm)/bin/clang-tidy" "$(brew --prefix)/bin/clang-tidy"
-# clang-tidy из Homebrew не знает, где лежат стандартные заголовки macOS — подсказываем ему
+# clang-tidy из Homebrew не знает, где лежат стандартные заголовки macOS - подсказываем ему
 echo 'export SDKROOT="$(xcrun --show-sdk-path)"' >> ~/.zprofile
 ```
 После этого закройте и снова откройте терминал и VS Code.
@@ -216,7 +216,7 @@ code --install-extension ms-vscode.cmake-tools
 1. Зарегистрируйтесь на https://github.com (если аккаунта ещё нет). Логин сообщите преподавателю лабораторных.
 2. Представьтесь Git и задайте способ получения изменений:
    ```sh
-   git config --global user.name "Иван Петров"              # имя — в каждом вашем коммите
+   git config --global user.name "Иван Петров"              # имя - в каждом вашем коммите
    git config --global user.email "ivan.petrov@example.com"  # почта, привязанная к аккаунту GitHub
    git config --global pull.rebase false                     # git pull объединяет изменения слиянием
    git config --global core.editor "code --wait"             # сообщения коммитов Git просит ввести в VS Code
@@ -255,8 +255,8 @@ code --install-extension ms-vscode.cmake-tools
    ```sh
    git clone https://github.com/learn-cpp-coding-from-scratch/cpp-labs.git
    cd cpp-labs
-   git remote rename origin upstream                                # репозиторий преподавателя — upstream
-   git remote add origin https://github.com/<ваш-логин>/cpp-labs.git # ваш репозиторий — origin
+   git remote rename origin upstream                                # репозиторий преподавателя - upstream
+   git remote add origin https://github.com/<ваш-логин>/cpp-labs.git # ваш репозиторий - origin
    git push -u origin main
    ```
 3. Пригласите преподавателя: на странице своего репозитория **Settings → Collaborators → Add people** → логин преподавателя лабораторных (логин сообщит преподаватель). Преподаватель должен принять приглашение; до этого он не видит ваш репозиторий и его нельзя выбрать рецензентом.

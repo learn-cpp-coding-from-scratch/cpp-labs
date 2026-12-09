@@ -29,7 +29,7 @@
 ```sh
 git switch main
 git pull                           # изменения из своего репозитория на GitHub
-git pull --no-edit upstream main   # новые лабораторные из репозитория преподавателя; --no-edit — стандартное сообщение слияния
+git pull --no-edit upstream main   # новые лабораторные из репозитория преподавателя; --no-edit - стандартное сообщение слияния
 git push                           # отправить их в свой репозиторий
 ```
 
@@ -101,7 +101,7 @@ Git создаёт коммит слияния `M`, у которого два �
 git switch main
 git switch -c lab-01                  # создать ветку и перейти в неё
 git add lab-01_linear-algorithms
-git commit -m "feat(lab-01): реализовать задачу 3 — обмен значений"
+git commit -m "feat(lab-01): реализовать задачу 3 - обмен значений"
 git push -u origin lab-01             # первая отправка ветки; дальше достаточно git push
 ```
 

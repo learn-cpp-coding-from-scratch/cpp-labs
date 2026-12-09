@@ -1,7 +1,7 @@
 {
     // CMake Tools: папки сборки и тип сборки задаются в CMakePresets.json
     // (build/<пресет>); compile_commands.json выбранного пресета копируется
-    // в build/ — там его находит clangd, если он установлен вместо IntelliSense
+    // в build/ - там его находит clangd, если он установлен вместо IntelliSense
     "cmake.useCMakePresets": "always",
     "cmake.copyCompileCommands": "${workspaceFolder}/build/compile_commands.json",
     "cmake.configureOnOpen": true,

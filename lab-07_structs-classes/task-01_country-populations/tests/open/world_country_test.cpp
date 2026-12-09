@@ -20,7 +20,7 @@ TEST(WorldCountryTest, MakeWorldCountries)
         {"Afghanistan", "AFG", {{1960, 8996973}}},
         {"Albania", "ALB", {{1960, 1608800}}},
     };
-    // Характеристики — в другом порядке: страны объединяются по коду
+    // Характеристики - в другом порядке: страны объединяются по коду
     const std::vector<CountryFeature> features{
         {"ALB", "Europe & Central Asia", IncomeGroup::UPPER_MIDDLE},
         {"AFG", "South Asia", IncomeGroup::LOW},

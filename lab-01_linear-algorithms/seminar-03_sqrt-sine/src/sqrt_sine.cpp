@@ -10,7 +10,7 @@ double calcSqrtSine(double a); // √((2a + sin|3a|) / 3,56); предуслов
 void testCalcSqrtSine()
 {
     assert(calcSqrtSine(0.0) == 0.0);
-    // TODO: добавьте проверки — a = 1, отрицательное a (модуль под синусом)
+    // TODO: добавьте проверки - a = 1, отрицательное a (модуль под синусом)
 }
 // NOLINTEND(readability-magic-numbers)
 

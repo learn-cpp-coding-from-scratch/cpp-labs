@@ -149,7 +149,7 @@ const int sum = cpplabs::digitSum(number);
 
 namespace cpplabs {
 
-// сумма элементов коллекции; Collection — std::vector, std::array и т. п. с числами
+// сумма элементов коллекции; Collection - std::vector, std::array и т. п. с числами
 template <typename Collection>
 auto sumOf(const Collection& items)
 {

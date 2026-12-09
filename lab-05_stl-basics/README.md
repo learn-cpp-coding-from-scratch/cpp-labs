@@ -21,7 +21,7 @@
 int main()
 {
     // Папка data должна существовать в текущей папке
-    std::ofstream output("data/dataOut.txt", std::ios::app); // app — дописывать в конец файла
+    std::ofstream output("data/dataOut.txt", std::ios::app); // app - дописывать в конец файла
     const int count = 10;
     for (int i = 0; i < count; ++i) {
         output << i + 1 << ' ';

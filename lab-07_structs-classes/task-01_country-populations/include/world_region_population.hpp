@@ -16,7 +16,7 @@ public:
     [[nodiscard]] const std::string& getRegion() const;
     [[nodiscard]] const std::map<int, long long>& getYearPopulation() const;
 
-    /// Население региона по годам: для каждого года — сумма по странам региона (из countries),
+    /// Население региона по годам: для каждого года - сумма по странам региона (из countries),
     /// у которых есть данные за этот год. Прежнее значение заменяется.
     void calcWorldRegionPopulation(const std::vector<WorldCountry>& countries);
 

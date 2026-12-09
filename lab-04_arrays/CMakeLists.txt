@@ -1,8 +1,8 @@
 # --- Лабораторная работа 04. Функции. Циклические алгоритмы. Коллекции vector, array ---
 # Google Test подключает корневой CMakeLists.txt
-# TASK — префикс имён целей задачи: программа ${TASK}_<slug>;
-# у задач с открытыми тестами — тесты ${TASK}-tests;
-# add_student_tests — тесты студента tests/student/ (cmake/StudentTests.cmake)
+# TASK - префикс имён целей задачи: программа ${TASK}_<slug>;
+# у задач с открытыми тестами - тесты ${TASK}-tests;
+# add_student_tests - тесты студента tests/student/ (cmake/StudentTests.cmake)
 
 set(TASK lab-04-seminar-01)
 add_subdirectory(seminar-01_means)

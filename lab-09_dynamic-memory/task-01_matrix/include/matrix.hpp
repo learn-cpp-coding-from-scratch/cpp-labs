@@ -8,10 +8,10 @@
 // TODO: напишите решение
 
 /// Прямоугольная матрица rows_ × columns_ из элементов типа T в динамической памяти.
-/// data_ — массив из rows_ указателей на строки, каждая строка — массив из columns_ элементов.
+/// data_ - массив из rows_ указателей на строки, каждая строка - массив из columns_ элементов.
 /// Инвариант: у пустой матрицы rows_ == columns_ == 0 и data_ == nullptr; у непустой rows_ > 0 и columns_ > 0.
 ///
-/// Шаблон класса целиком находится в заголовочном файле. Ниже класса — определения его
+/// Шаблон класса целиком находится в заголовочном файле. Ниже класса - определения его
 /// функций-членов; операции-друзья определены внутри класса.
 template <typename T>
 class Matrix
@@ -20,27 +20,27 @@ public:
     /// Пустая матрица 0×0.
     Matrix();
 
-    /// Матрица rows × columns из элементов T{}. Нулевое число строк или столбцов — исключение
+    /// Матрица rows × columns из элементов T{}. Нулевое число строк или столбцов - исключение
     /// std::invalid_argument.
     Matrix(std::size_t rows, std::size_t columns);
 
-    /// Матрица rows × columns из элементов value. Нулевой размер — исключение std::invalid_argument.
+    /// Матрица rows × columns из элементов value. Нулевой размер - исключение std::invalid_argument.
     Matrix(std::size_t rows, std::size_t columns, const T& value);
 
-    /// Матрица из списка строк: Matrix<int>{{1, 2}, {3, 4}}. Строки разной длины или пустые строки —
+    /// Матрица из списка строк: Matrix<int>{{1, 2}, {3, 4}}. Строки разной длины или пустые строки -
     /// исключение std::invalid_argument.
     Matrix(std::initializer_list<std::initializer_list<T>> rows);
 
-    /// Именованные конструкторы — статические функции, создающие матрицу.
-    /// Единичная матрица size × size: identity(2) — {{1, 0}, {0, 1}}. size == 0 — std::invalid_argument.
+    /// Именованные конструкторы - статические функции, создающие матрицу.
+    /// Единичная матрица size × size: identity(2) - {{1, 0}, {0, 1}}. size == 0 - std::invalid_argument.
     static Matrix identity(std::size_t size);
-    /// Диагональная матрица: diagonal({2, 3}) — {{2, 0}, {0, 3}}. Пустой список — std::invalid_argument.
+    /// Диагональная матрица: diagonal({2, 3}) - {{2, 0}, {0, 3}}. Пустой список - std::invalid_argument.
     static Matrix diagonal(std::initializer_list<T> values);
 
     // Правило пяти
     Matrix(const Matrix& other);
     Matrix(Matrix&& other) noexcept;
-    /// Присваивание копированием и перемещением — идиома копирования и обмена.
+    /// Присваивание копированием и перемещением - идиома копирования и обмена.
     Matrix& operator=(Matrix other) noexcept;
     ~Matrix();
 
@@ -51,15 +51,15 @@ public:
     T& operator()(std::size_t row, std::size_t column);
     const T& operator()(std::size_t row, std::size_t column) const;
 
-    /// Элемент с проверкой индексов: выход за границы — исключение std::out_of_range.
+    /// Элемент с проверкой индексов: выход за границы - исключение std::out_of_range.
     T& at(std::size_t row, std::size_t column);
     [[nodiscard]] const T& at(std::size_t row, std::size_t column) const;
 
-    /// Сложение и вычитание матриц; разные размеры — исключение std::invalid_argument.
+    /// Сложение и вычитание матриц; разные размеры - исключение std::invalid_argument.
     Matrix& operator+=(const Matrix& other);
     Matrix& operator-=(const Matrix& other);
 
-    /// Умножение и деление на значение типа T; деление на T{} — исключение std::domain_error.
+    /// Умножение и деление на значение типа T; деление на T{} - исключение std::domain_error.
     Matrix& operator*=(const T& value);
     Matrix& operator/=(const T& value);
 
@@ -104,15 +104,15 @@ public:
         return lhs;
     }
 
-    /// Произведение матриц: (m × n) * (n × k) — матрица m × k. Если число столбцов lhs не равно
-    /// числу строк rhs — исключение std::invalid_argument.
+    /// Произведение матриц: (m × n) * (n × k) - матрица m × k. Если число столбцов lhs не равно
+    /// числу строк rhs - исключение std::invalid_argument.
     friend Matrix operator*(const Matrix& lhs, const Matrix& rhs)
     {
         // TODO: напишите решение
         return lhs;
     }
 
-    /// Вывод: каждая строка матрицы — на отдельной строке, элементы через пробел: "1 2\n3 4\n".
+    /// Вывод: каждая строка матрицы - на отдельной строке, элементы через пробел: "1 2\n3 4\n".
     /// Пустая матрица ничего не выводит.
     friend std::ostream& operator<<(std::ostream& out, const Matrix& matrix)
     {
@@ -120,8 +120,8 @@ public:
         return out;
     }
 
-    /// Ввод: число строк, число столбцов, затем элементы по строкам — "2 2 1 2 3 4".
-    /// "0 0" — пустая матрица. При ошибке ввода (не число, отрицательный или только один нулевой
+    /// Ввод: число строк, число столбцов, затем элементы по строкам - "2 2 1 2 3 4".
+    /// "0 0" - пустая матрица. При ошибке ввода (не число, отрицательный или только один нулевой
     /// размер, элементов не хватает) поток в состоянии ошибки (failbit), матрица не меняется.
     friend std::istream& operator>>(std::istream& in, Matrix& matrix)
     {

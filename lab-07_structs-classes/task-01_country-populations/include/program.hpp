@@ -22,13 +22,13 @@ public:
     const std::vector<WorldCountry>& readCountryPopulationFromFile(const std::filesystem::path& populationFile,
                                                                    const std::filesystem::path& featuresFile);
 
-    /// Страны с группой дохода incomeGroup — в порядке хранения в программе.
+    /// Страны с группой дохода incomeGroup - в порядке хранения в программе.
     [[nodiscard]] std::vector<WorldCountry> findCountriesByIncome(IncomeGroup incomeGroup) const;
 
     /// Регионы всех прочитанных характеристик стран, каждый один раз, по алфавиту.
     [[nodiscard]] std::vector<std::string> findUniqueRegion() const;
 
-    /// Названия стран региона region — в порядке хранения в программе; нет таких стран — пустой результат.
+    /// Названия стран региона region - в порядке хранения в программе; нет таких стран - пустой результат.
     [[nodiscard]] std::vector<std::string> findCountriesByRegion(const std::string& region) const;
 
     /// Население регионов по годам: по объекту WorldRegionPopulation на каждый регион
@@ -36,13 +36,13 @@ public:
     const std::vector<WorldRegionPopulation>& calcRegionPopulations();
 
     /// Записывает население регионов, посчитанное calcRegionPopulations, с разделителем ';':
-    /// первая строка — "Region" и годы всех регионов по возрастанию, затем строка на каждый регион —
-    /// название и население по этим годам (нет данных за год — пустое поле):
+    /// первая строка - "Region" и годы всех регионов по возрастанию, затем строка на каждый регион -
+    /// название и население по этим годам (нет данных за год - пустое поле):
     /// "Region;1960;1961\nEast Asia & Pacific;1030256390;1033472284\n…".
-    /// Если население регионов не посчитано — одна строка "Region\n".
+    /// Если население регионов не посчитано - одна строка "Region\n".
     void writeWorldRegionPopulation(std::ostream& out) const;
 
-    /// То же, что writeWorldRegionPopulation, в файл. Если файл не создаётся — исключение std::runtime_error.
+    /// То же, что writeWorldRegionPopulation, в файл. Если файл не создаётся - исключение std::runtime_error.
     void writeWorldRegionPopulationToFile(const std::filesystem::path& file) const;
 
 private:

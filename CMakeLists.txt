@@ -6,17 +6,17 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)                 # -std=c++20, а не -std=gnu++20
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)         # compile_commands.json для clangd в VS Code
 
-# Программы и тесты всех лабораторных — в одной папке build/bin;
-# программы задач с файлами данных — в своих папках build/bin/<задача>/ (cmake/TaskData.cmake)
+# Программы и тесты всех лабораторных - в одной папке build/bin;
+# программы задач с файлами данных - в своих папках build/bin/<задача>/ (cmake/TaskData.cmake)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 
 # Google Test подключается до clang-tidy: код библиотеки проверять не нужно
 include(${CMAKE_SOURCE_DIR}/cmake/Dependencies.cmake)
-# add_student_tests: тесты студента tests/student/ — вызывается в CMakeLists.txt лабораторных
+# add_student_tests: тесты студента tests/student/ - вызывается в CMakeLists.txt лабораторных
 include(${CMAKE_SOURCE_DIR}/cmake/StudentTests.cmake)
-# add_task_library: библиотека с кодом задачи — заголовок и .cpp или модуль C++20 (по выбору студента)
+# add_task_library: библиотека с кодом задачи - заголовок и .cpp или модуль C++20 (по выбору студента)
 include(${CMAKE_SOURCE_DIR}/cmake/TaskLibrary.cmake)
-# add_task_data: папка data/ задачи копируется к её программе — в build/bin/<задача>/
+# add_task_data: папка data/ задачи копируется к её программе - в build/bin/<задача>/
 include(${CMAKE_SOURCE_DIR}/cmake/TaskData.cmake)
 
 # Предупреждения компилятора
@@ -26,12 +26,12 @@ else()
     add_compile_options(-Wall -Wextra -Wpedantic)
 endif()
 
-# clang-tidy при каждой сборке; конфиг .clang-tidy — в корне репозитория
+# clang-tidy при каждой сборке; конфиг .clang-tidy - в корне репозитория
 find_program(CLANG_TIDY_EXE NAMES clang-tidy)
 if(CLANG_TIDY_EXE)
     set(CMAKE_CXX_CLANG_TIDY ${CLANG_TIDY_EXE})
 else()
-    message(WARNING "clang-tidy не найден — сборка без проверки стиля.")
+    message(WARNING "clang-tidy не найден - сборка без проверки стиля.")
 endif()
 
 # Общая библиотека cpplabs (common/) подключается ко всем программам и тестам лабораторных;
@@ -39,7 +39,7 @@ endif()
 add_subdirectory(common)
 link_libraries(cpplabs)
 # Компоновщик macOS (Xcode 15+) предупреждает, что cpplabs подключена дважды: к программе
-# напрямую и через библиотеку задачи. Повтор безвреден — предупреждение отключено
+# напрямую и через библиотеку задачи. Повтор безвреден - предупреждение отключено
 include(CheckLinkerFlag)
 check_linker_flag(CXX "LINKER:-no_warn_duplicate_libraries" HAS_NO_WARN_DUPLICATE_LIBRARIES)
 if(HAS_NO_WARN_DUPLICATE_LIBRARIES)

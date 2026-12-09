@@ -15,5 +15,5 @@ TEST(OneBitsTest, Zero)
 
 TEST(OneBitsTest, MinusOne)
 {
-    EXPECT_EQ(countOneBits(-1), 32); // int — 32 бита
+    EXPECT_EQ(countOneBits(-1), 32); // int - 32 бита
 }

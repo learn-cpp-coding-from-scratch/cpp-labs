@@ -1,4 +1,4 @@
-# Общая библиотека cpplabs для сборки Bazel — то же, что common/CMakeLists.txt.
+# Общая библиотека cpplabs для сборки Bazel - то же, что common/CMakeLists.txt.
 # В задаче подключается так: deps = ["//common:cpplabs"]
 load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
 

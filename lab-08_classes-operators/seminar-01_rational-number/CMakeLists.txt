@@ -1,7 +1,7 @@
 # Задача rational-number
-# TASK — префикс имён целей (например, lab-08-seminar-01), его задаёт CMakeLists.txt лабораторной
+# TASK - префикс имён целей (например, lab-08-seminar-01), его задаёт CMakeLists.txt лабораторной
 
-# Код задачи без main — библиотека для программы и для тестов
+# Код задачи без main - библиотека для программы и для тестов
 add_library(${TASK}-lib
     src/rational_number.cpp
     src/program.cpp
@@ -18,7 +18,7 @@ add_executable(${TASK}-tests
     tests/open/program_test.cpp
 )
 target_link_libraries(${TASK}-tests PRIVATE ${TASK}-lib GTest::gtest_main)
-# В тестах числа-ожидания — не «магические»: clang-tidy для тестов отключён
+# В тестах числа-ожидания - не «магические»: clang-tidy для тестов отключён
 set_target_properties(${TASK}-tests PROPERTIES CXX_CLANG_TIDY "")
 # TIMEOUT: тест с зациклившейся функцией останавливается через 10 секунд, а не через 25 минут
 gtest_discover_tests(${TASK}-tests TEST_PREFIX "${TASK}.open." PROPERTIES TIMEOUT 10)

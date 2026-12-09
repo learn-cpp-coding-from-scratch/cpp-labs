@@ -1,11 +1,11 @@
 # Конфигурация clang-format курса ОиМП (БГУ, ФПМИ)
-# Основа — стиль Qt с уточнениями курса.
-# Номера пунктов — по документу 0.4_Основы_Code_Style.
+# Основа - стиль Qt с уточнениями курса.
+# Номера пунктов - по документу 0.4_Основы_Code_Style.
 # Требуется clang-format версии 15 или новее (из-за InsertBraces).
 Language: Cpp
 Standard: c++20
 
-# Пункты 2–3: отступы 4 пробела, без табуляции; строка не длиннее 100 символов
+# Пункты 2-3: отступы 4 пробела, без табуляции; строка не длиннее 100 символов
 IndentWidth: 4
 UseTab: Never
 AccessModifierOffset: -4
@@ -20,12 +20,12 @@ KeepEmptyLinesAtTheStartOfBlocks: false
 # но не после имени функции
 SpaceBeforeParens: ControlStatements
 
-# Пункт 5c: * и & прижимаются к типу (char* x) — отступление от Qt в пользу Google
+# Пункт 5c: * и & прижимаются к типу (char* x) - отступление от Qt в пользу Google
 DerivePointerAlignment: false
 PointerAlignment: Left
 ReferenceAlignment: Left
 
-# Пункты 5d–5h: пробелы вокруг операторов присваивания и двоеточий
+# Пункты 5d-5h: пробелы вокруг операторов присваивания и двоеточий
 SpaceBeforeAssignmentOperators: true
 SpaceBeforeRangeBasedForLoopColon: true
 SpaceBeforeCtorInitializerColon: true
@@ -35,7 +35,7 @@ BitFieldColonSpacing: Both
 # Пункт 5i: без пробела после приведения типа в стиле C
 SpaceAfterCStyleCast: false
 
-# Пункты 5k, 6a: тело управляющей конструкции — в фигурных скобках,
+# Пункты 5k, 6a: тело управляющей конструкции - в фигурных скобках,
 # на отдельной строке; никаких нескольких инструкций в одной строке
 InsertBraces: true
 AllowShortIfStatementsOnASingleLine: Never
@@ -45,8 +45,8 @@ AllowShortCaseLabelsOnASingleLine: false
 AllowShortFunctionsOnASingleLine: Empty
 AllowShortLambdasOnASingleLine: All
 
-# Пункты 6b–6c: «присоединённые» скобки для ветвлений и циклов;
-# для классов, структур и функций открывающая скобка — на новой строке
+# Пункты 6b-6c: «присоединённые» скобки для ветвлений и циклов;
+# для классов, структур и функций открывающая скобка - на новой строке
 BreakBeforeBraces: Custom
 BraceWrapping:
   AfterCaseLabel: false
